@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Automation AI — A.Y. Dadabhai Institute</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ============================================================
+     SIDEBAR NAVIGATION
+     ============================================================ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="material-icons-round logo-icon">home_work</span>
+    <div>
+      <div class="logo-title">HomeAI</div>
+      <div class="logo-sub">A.Y. Dadabhai Institute</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-section="dashboard" onclick="showSection('dashboard', this)">
+      <span class="material-icons-round">dashboard</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-item" data-section="devices" onclick="showSection('devices', this)">
+      <span class="material-icons-round">devices</span>
+      <span>Devices</span>
+    </a>
+    <a class="nav-item" data-section="sensors" onclick="showSection('sensors', this)">
+      <span class="material-icons-round">sensors</span>
+      <span>Sensors</span>
+    </a>
+    <a class="nav-item" data-section="ai" onclick="showSection('ai', this)">
+      <span class="material-icons-round">psychology</span>
+      <span>AI Engine</span>
+    </a>
+    <a class="nav-item" data-section="energy" onclick="showSection('energy', this)">
+      <span class="material-icons-round">bolt</span>
+      <span>Energy</span>
+    </a>
+    <a class="nav-item" data-section="logs" onclick="showSection('logs', this)">
+      <span class="material-icons-round">receipt_long</span>
+      <span>Activity Log</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="team-label">Project Team</div>
+    <div class="team-names">Vaghela Moksh · Parmar Jeet</div>
+    <div class="team-names">Rathod Priyam · Shravan Jaydeep</div>
+    <div class="team-names">Patel Veer</div>
+  </div>
+</aside>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()">
+      <span class="material-icons-round">menu</span>
+    </button>
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-right">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-text" id="status-text">Live</span>
+      <div class="time-display" id="clock"></div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION: DASHBOARD
+       ============================================================ -->
+  <section class="section active" id="section-dashboard">
+    <div class="section-header">
+      <h1>Smart Home Dashboard</h1>
+      <p>Real-time overview of your automated home</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card accent-blue">
+        <span class="material-icons-round stat-icon">lightbulb</span>
+        <div>
+          <div class="stat-value" id="stat-lights">—</div>
+          <div class="stat-label">Lights ON</div>
+        </div>
+      </div>
+      <div class="stat-card accent-green">
+        <span class="material-icons-round stat-icon">thermostat</span>
+        <div>
+          <div class="stat-value" id="stat-temp">—</div>
+          <div class="stat-label">Temperature</div>
+        </div>
+      </div>
+      <div class="stat-card accent-orange">
+        <span class="material-icons-round stat-icon">bolt</span>
+        <div>
+          <div class="stat-value" id="stat-watts">—</div>
+          <div class="stat-label">Current Load</div>
+        </div>
+      </div>
+      <div class="stat-card accent-purple">
+        <span class="material-icons-round stat-icon">devices</span>
+        <div>
+          <div class="stat-value" id="stat-active">—</div>
+          <div class="stat-label">Active Devices</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK DEVICE GRID -->
+    <div class="section-subheader">
+      <h2>Quick Controls</h2>
+      <button class="btn-small" onclick="fetchDevices()">
+        <span class="material-icons-round">refresh</span> Refresh
+      </button>
+    </div>
+    <div class="device-quick-grid" id="quick-device-grid">
+      <!-- Populated by JS -->
+      <div class="loading-msg">Loading devices…</div>
+    </div>
+
+    <!-- SENSOR MINI PANEL -->
+    <div class="section-subheader" style="margin-top:2rem;">
+      <h2>Live Sensor Readings</h2>
+    </div>
+    <div class="sensor-mini-grid" id="sensor-mini-grid">
+      <div class="loading-msg">Loading sensors…</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: DEVICES
+       ============================================================ -->
+  <section class="section" id="section-devices">
+    <div class="section-header">
+      <h1>All Devices</h1>
+      <p>Manage and control every device in your home</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterDevices('all', this)">All</button>
+      <button class="filter-btn" onclick="filterDevices('light', this)">Lights</button>
+      <button class="filter-btn" onclick="filterDevices('fan', this)">Fans</button>
+      <button class="filter-btn" onclick="filterDevices('ac', this)">AC</button>
+      <button class="filter-btn" onclick="filterDevices('door_lock', this)">Locks</button>
+      <button class="filter-btn" onclick="filterDevices('appliance', this)">Appliances</button>
+    </div>
+
+    <div class="device-full-grid" id="device-full-grid">
+      <div class="loading-msg">Loading devices…</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: SENSORS
+       ============================================================ -->
+  <section class="section" id="section-sensors">
+    <div class="section-header">
+      <h1>Sensor Data</h1>
+      <p>Live readings from all simulated IoT sensors</p>
+    </div>
+
+    <div class="sensor-cards-grid" id="sensor-cards-grid">
+      <div class="loading-msg">Loading sensors…</div>
+    </div>
+
+    <!-- Sensor visual gauges -->
+    <div class="section-subheader" style="margin-top:2rem;">
+      <h2>Temperature Gauge</h2>
+    </div>
+    <div class="gauge-wrapper">
+      <div class="gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 200 120">
+          <!-- Background arc -->
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#2a2a3e" stroke-width="16" stroke-linecap="round"/>
+          <!-- Value arc -->
+          <path id="temp-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#3b82f6" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 251"/>
+          <!-- Needle -->
+          <line id="temp-needle" x1="100" y1="100" x2="100" y2="28" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="6" fill="#f97316"/>
+          <!-- Labels -->
+          <text x="16" y="116" font-size="10" fill="#666" font-family="Inter">0°</text>
+          <text x="170" y="116" font-size="10" fill="#666" font-family="Inter">50°</text>
+        </svg>
+        <div class="gauge-value" id="gauge-temp-value">—</div>
+        <div class="gauge-label">Temperature (°C)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: AI ENGINE
+       ============================================================ -->
+  <section class="section" id="section-ai">
+    <div class="section-header">
+      <h1>AI Automation Engine</h1>
+      <p>Rule-based decision engine controlling your home intelligently</p>
+    </div>
+
+    <!-- AI Rules Explanation -->
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-icon">🌡️</div>
+        <div class="rule-title">Rule R1 — High Temp</div>
+        <div class="rule-desc">If temperature ≥ 30°C, turn ON fans. If ≥ 35°C, also turn ON AC (auto-mode devices only).</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🕯️</div>
+        <div class="rule-title">Rule R2 — Night Motion</div>
+        <div class="rule-desc">If motion is detected between 7 PM and 6 AM, automatically turn ON lights.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🚶</div>
+        <div class="rule-title">Rule R3 — No Motion</div>
+        <div class="rule-desc">If no motion for 5+ minutes, turn OFF auto-mode lights to save energy.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">❄️</div>
+        <div class="rule-title">Rule R4 — Cool Temp</div>
+        <div class="rule-desc">If temperature drops to ≤ 22°C, turn OFF AC and fans automatically.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">⚡</div>
+        <div class="rule-title">Rule R5 — Energy Alert</div>
+        <div class="rule-desc">If 7+ devices are ON simultaneously, log a high-energy alert.</div>
+      </div>
+    </div>
+
+    <!-- Manual AI trigger -->
+    <div class="ai-action-panel">
+      <h2>Manual AI Trigger</h2>
+      <p>Force the AI engine to run a decision cycle right now.</p>
+      <button class="btn-primary" onclick="triggerAI()">
+        <span class="material-icons-round">psychology</span>
+        Run AI Decision Cycle
+      </button>
+      <div id="ai-output" class="ai-output-box"></div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="section-subheader" style="margin-top:2rem;">
+      <h2>Energy Saving Recommendations</h2>
+      <button class="btn-small" onclick="fetchRecommendations()">
+        <span class="material-icons-round">refresh</span> Refresh
+      </button>
+    </div>
+    <div id="recommendations-list" class="recommendations-list">
+      <div class="loading-msg">Loading recommendations…</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: ENERGY
+       ============================================================ -->
+  <section class="section" id="section-energy">
+    <div class="section-header">
+      <h1>Energy Monitor</h1>
+      <p>Real-time power consumption tracking</p>
+    </div>
+
+    <div class="energy-overview">
+      <div class="energy-big-stat">
+        <div class="energy-value" id="energy-watts">—</div>
+        <div class="energy-unit">Watts (current load)</div>
+      </div>
+      <div class="energy-big-stat">
+        <div class="energy-value" id="energy-kwh">—</div>
+        <div class="energy-unit">kWh per hour</div>
+      </div>
+      <div class="energy-big-stat">
+        <div class="energy-value" id="energy-on">—</div>
+        <div class="energy-unit">Devices currently ON</div>
+      </div>
+    </div>
+
+    <div class="section-subheader">
+      <h2>Per-Device Consumption</h2>
+      <button class="btn-small" onclick="fetchEnergy()">
+        <span class="material-icons-round">refresh</span> Refresh
+      </button>
+    </div>
+    <div id="energy-breakdown" class="energy-breakdown">
+      <div class="loading-msg">Loading energy data…</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: LOGS
+       ============================================================ -->
+  <section class="section" id="section-logs">
+    <div class="section-header">
+      <h1>Activity Log</h1>
+      <p>Complete history of all device changes and AI decisions</p>
+    </div>
+
+    <div class="log-toolbar">
+      <button class="btn-small" onclick="fetchLogs()">
+        <span class="material-icons-round">refresh</span> Refresh
+      </button>
+      <span class="log-note">Showing last 20 entries</span>
+    </div>
+    <div id="logs-container" class="logs-container">
+      <div class="loading-msg">Loading logs…</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
